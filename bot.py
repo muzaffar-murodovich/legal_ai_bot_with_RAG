@@ -21,11 +21,11 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     question = update.message.text
-    # "Yozmoqda..." ko'rsatkichi
+
     await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
 
     try:
-        result = rag.query(question)  # <-- to'g'ridan-to'g'ri chaqiruv, HTTP yo'q
+        result = rag.query(question)
         text = result["answer"] + DISCLAIMER
         await update.message.reply_text(text, parse_mode="Markdown")
     except Exception as e:

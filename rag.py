@@ -3,6 +3,9 @@ from openai import OpenAI
 from anthropic import Anthropic
 from db import get_conn
 from dotenv import load_dotenv
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("intfloat/multilingual-e5-large")
 
 load_dotenv()
 
@@ -10,11 +13,8 @@ openai_client = OpenAI()
 claude = Anthropic()
 
 def embed_query(text: str) -> list[float]:
-    resp = openai_client.embeddings.create(
-        model="text-embedding-3-large",
-        input=text
-    )
-    return resp.data[0].embedding
+    vec = model.encode(f"query: {text}", normalize_embeddings=True)
+    return vec.tolist()
 
 def retrieve(query: str, k: int = 4) -> list[dict]:
     query_vec = embed_query(query)

@@ -18,7 +18,7 @@ def init_db():
             chapter TEXT,
             part TEXT,
             matn TEXT NOT NULL,
-            embedding vector(3072)
+            embedding vector(1024)
         );
     """)
     conn.commit()
