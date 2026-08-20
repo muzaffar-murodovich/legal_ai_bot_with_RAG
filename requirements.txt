@@ -1,0 +1,5 @@
+openai
+anthropic
+psycopg2-binary
+python-telegram-bot
+python-dotenv
