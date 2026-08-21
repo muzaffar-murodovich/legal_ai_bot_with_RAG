@@ -60,7 +60,7 @@ Savol: {query}
 Yuqoridagi moddalarga asoslanib javob ber."""
 
     resp = claude.messages.create(
-        model="claude-opus-4-8",
+        model="claude-sonnet-5",
         max_tokens=1000,
         system=system,
         messages=[{"role": "user", "content": user}]
